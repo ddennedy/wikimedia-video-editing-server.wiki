@@ -66,7 +66,7 @@ rendering as well as the cumbersome process of uploading large files to
 Wikimedia Commons.
 
 ## Use Cases / Workflow
-### Production of a video:
+### Production of a video
 1. Shooting.
 2. The user transfers the original footage from the camera and uploads it to
 the Server. The web interface asks for metadata for every uploaded file.
@@ -87,16 +87,16 @@ available for download to other users.
 from where it can be embedded in Wikipedia articles and other
 webpages.
 
-### Editing of a video produced on the video Server:
+### Editing of a video produced on the video Server
 1. The user enters the file name of a video on Wikimedia Commons into the
 search window of the Editing Server.
 2. The Editing Server finds the video project based on its metadata
 (Kdenlive filename = filename of the rendered video) and displays the
 project together with its download links:
-* Kdenlive file (uploader)
-* all proxy clips contained (name, length, metadata, uploader)
-* other files contained (if applicable, links to Wikimedia Commons)
-* link to rendered video on Wikimedia Commons
+  * Kdenlive file (uploader)
+  * all proxy clips contained (name, length, metadata, uploader)
+  * other files contained (if applicable, links to Wikimedia Commons)
+  * link to rendered video on Wikimedia Commons
 3. The user downloads all files, saves them locally in a project directory and
 edits the project.
 4. The user uploads the modified Kdenlive file under its old name to the
@@ -110,7 +110,7 @@ file, it renders the video project.
 7. The Server transfers the finished video to Wikimedia Commons that also
 keeps the older versions.
 
-### Re-use / remix:
+### Re-use / remix
 1. The user searches suitable video material for her project through the
 Server's search engine. She enters search terms and possibly filenames
 of videos found on Wikimedia Commons.
@@ -141,10 +141,12 @@ translated to other languages in TranslateWiki.net.
 
 ## User Management
 Upload of raw footage and Kdenlive files is available only for registered users.
+
 Sign-on to the Editing Server takes place through [OAuth via Wikimedia-API](https://www.mediawiki.org/wiki/Help:OAuth) (an
 example is [Commons Video Convert](https://tools.wmflabs.org/videoconvert/) by [User:ProlineServer](https://de.wikipedia.org/wiki/Benutzer:Prolineserver) on Wikimedia Tool
 Labs). For protecting access data and tokens, the web interface is secured by
 HTTPS.
+
 Four roles and their permissions that are used in Wikipedia need to be
 provided:
 * Anonymous (non-registered user: search, view metadata, download proxy
@@ -186,11 +188,14 @@ camera files, otherwise with the upload data, Javascript date-picker)
 * Language of the recording (ISO codes)
 * License (default is the standard in Wikipedia: Creative Commons Attribution/Share Alike)
 * Additional metadata: entry fields for key (255 characters) and value (255 characters), e.g. Wikipedia article for which this video is suggested / title of article.
-* The Server detects file format, size and length (HH:MM:SS / Frames) and stores them in the database.
+
+The Server detects file format, size and length (HH:MM:SS / Frames) and stores them in the database.
 
 ## Transcoder
 After successful validation of the uploads, the video files are entered into a
-queue to be transcoded into proxy clips. The Transcoder (max. four concurrent processes, not including rendering processes) converts the raw footage by means of FFmpeg into proxy clips of lower quality in the format WebM (VP9, Opus). Frame-rate and resolution are maintained.
+queue to be transcoded into proxy clips.
+
+The Transcoder (max. four concurrent processes, not including rendering processes) converts the raw footage by means of FFmpeg into proxy clips of lower quality in the format WebM (VP9, Opus). Frame-rate and resolution are maintained.
 
 ## Searcher
 Every page of the web interface displays a search form that searches in filenames, titles and descriptions. The search results page, both for simple and for detailed search, shows:
@@ -238,13 +243,13 @@ page as well as one for logging out.
 ## Last Changes
 On each page of the web interface a link to “last changes” is placed that
 displays a list of the last 100 change and uploads in chronologically descending
-order. The corresponding project- / file-views are linked-in.
+order. The corresponding project-/file-views are linked-in.
 
 ## Kdenlive Validator
 The Kdenlive Validator takes care that newly uploaded Kdenlive project files
 can be rendered on the Server. For this, the following checks and adaptations
 of the Kdenlive file are necessary:
-* Registration of all linked-in / referenced files (video files, title images, audio files etc.) and storage of references in the database (for project-/file-view).
+* Registration of all linked-in/referenced files (video files, title images, audio files etc.) and storage of references in the database (for project-/file-view).
   * Checking whether referenced files can be located on the Editing Server (proxy clips, raw footage) or on Wikimedia Commons.
   * Replacing proxy clips with path to original camera files.
   * Temporarily making available files from Wikimedia Commons, adjusting path in the Kdenlive file.
@@ -255,8 +260,9 @@ of the Kdenlive file are necessary:
 The Renderer, from the validated Kdenlive file, using the original camera files,
 generates the final video file for Wikimedia Commons.
 
-For rendering, the MLT-Framework, a self-contained command-line application
-from the Kdenlive package, is available. MLT also uses FFmpeg for rendering
+For rendering, melt, a self-contained command-line application
+from MLT Framework, is available. MLT also uses FFmpeg for rendering.
+
 The Server is running a maximum of four rendering processes, not including
 transcoding processes.
 
