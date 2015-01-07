@@ -2,9 +2,11 @@ wikimedia.meltvideo.com is a CNAME for researcher1907.fnf.archive.org
 
 User dan is a sudoer.
 
+## Install Packages
 `apt-get install mysql-server php5 php5-mysqlnd php5-curl php5-cli ssl-cert ca-certificates git curl libxml2 vim`
 
-Create self-signed certificate for Apache using these instructions:
+## Create self-signed certificate for Apache
+Using these instructions:
 https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate-on-apache-for-ubuntu-14-04
 
     a2enmod ssl
@@ -15,3 +17,6 @@ https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate
     a2ensite default-ssl.conf
     service apache2 reload
     curl -k https://wikimedia.meltvideo.com
+
+## Configure PHP
+`printf "upload_max_filesize=0\npost_max_size=0\n" > /etc/php5/apache2/conf.d/99-my.ini`
