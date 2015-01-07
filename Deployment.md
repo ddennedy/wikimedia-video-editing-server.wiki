@@ -7,13 +7,11 @@ User dan is a sudoer.
 Create self-signed certificate for Apache using these instructions:
 https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate-on-apache-for-ubuntu-14-04
 
-`
-a2enmod ssl
-service apache2 restart
-mkdir /etc/apache2/ssl
-openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/apache2/ssl/apache.key -out /etc/apache2/ssl/apache.crt
-vim /etc/apache2/sites-available/default-ssl.conf
-a2ensite default-ssl.conf
-service apache2 reload
-curl -k https://wikimedia.meltvideo.com
-`
+    a2enmod ssl
+    service apache2 restart
+    mkdir /etc/apache2/ssl
+    openssl req -x509 -nodes -days 365 -newkey rsa:2048 -keyout /etc/apache2/ssl/apache.key -out /etc/apache2/ssl/apache.crt
+    vim /etc/apache2/sites-available/default-ssl.conf
+    a2ensite default-ssl.conf
+    service apache2 reload
+    curl -k https://wikimedia.meltvideo.com
