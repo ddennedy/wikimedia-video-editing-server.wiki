@@ -29,7 +29,10 @@ https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate
     cd /var/www
     git clone https://github.com/ddennedy/wikimedia-video-editing-server.git
     cd wikimedia-video-editing-server/other
+
 Change the DocumentRoot in /etc/apache2/site-enabled/000-default.conf and default-ssl.conf and restart apache.
+
     mysql -u root -p < oschema.sql
     openssl genrsa -out mediawiki-oauth-key.pem 4096
     openssl rsa -in mediawiki-oauth-key.pem -pubout
+    vim application/config/app.php
