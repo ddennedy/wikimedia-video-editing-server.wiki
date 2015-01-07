@@ -19,4 +19,6 @@ https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate
     curl -k https://wikimedia.meltvideo.com
 
 ## Configure PHP
-`printf "upload_max_filesize=0\npost_max_size=0\n" > /etc/php5/apache2/conf.d/99-my.ini`
+    printf "upload_max_filesize=0\npost_max_size=0\n" > /etc/php5/apache2/conf.d/99-my.ini
+    service apache2 reload
+
