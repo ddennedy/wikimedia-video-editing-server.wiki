@@ -3,7 +3,7 @@ wikimedia.meltvideo.com is a CNAME for researcher1907.fnf.archive.org
 User dan is a sudoer.
 
 ## Install Packages
-`apt-get install ntp beanstalkd mysql-server php5 php5-mysqlnd php5-curl php5-cli ssl-cert ca-certificates git curl libxml2 vim`
+`apt-get install ntp beanstalkd mysql-server php5 php5-mysqlnd php5-curl php5-cli ssl-cert ca-certificates git curl libxml2 vim xvfb`
 
 ## Create self-signed certificate for Apache
 Using these instructions:
@@ -25,6 +25,12 @@ https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate
 ## Configure MySQL
     mysql_secure_installation
 
+## Configure beanstalkd
+Change it to use a persistence log:
+    vim /etc/default/beanstalkd
+Uncomment BEANSTALKD_EXTRAS.
+    service beanstalkd restart
+
 ## Setup Web App
     cd /var/www
     git clone https://github.com/ddennedy/wikimedia-video-editing-server.git
@@ -36,3 +42,14 @@ Change the DocumentRoot in /etc/apache2/site-enabled/000-default.conf and defaul
     openssl genrsa -out mediawiki-oauth-key.pem 4096
     openssl rsa -in mediawiki-oauth-key.pem -pubout
     vim application/config/app.php
+
+## Install MLT, FFmpeg and Friends
+I am using Shotcut for this since it is more recent than packages, self contains many updated dependencies, and provides a more tested combination of components and their versions.
+
+    cd opt
+    wget https://github.com/mltframework/shotcut/releases/download/v15.01/shotcut-debian7-x86_64-150105.tar.bz2
+    tar -xjf shotcut-debian7-x86_64-150105.tar.bz2
+    apt-get install -y libsamplerate0 bzip2 libcairo2 libpixman-1-0 libxcb-render0 libxrender1 libsox2 libgdk-pixbuf2.0-0 libtheora0 libgtk2.0-0 libexif12 libjack-jackd2-0 libsdl1.2debian libfftw3-3 libxslt1.1 libgstreamer-plugins-base0.10-0
+    apt-get install -y amb-plugins blepvco blop cmt fil-plugins invada-studio-plugins-ladspa ladspa-foo-plugins mcp-plugins omins rev-plugins swh-plugins tap-plugins vco-plugins wah-plugins zam-plugins
+    apt-get install -y $(apt-cache --quiet --names-only search '^ttf-.+' | awk '{print $1}' | xargs)
+    apt-get install -y librsvg2-common
