@@ -24,6 +24,8 @@ https://www.digitalocean.com/community/tutorials/how-to-create-a-ssl-certificate
 
 ## Configure MySQL
     mysql_secure_installation
+    printf "[mysqld]\nwait_timeout=31536000\n" > /etc/mysql/conf.d/my.cnf
+    service mysql restart
 
 ## Configure beanstalkd
 Change it to use a persistence log:
