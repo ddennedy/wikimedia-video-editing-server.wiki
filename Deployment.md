@@ -37,6 +37,7 @@ Uncomment BEANSTALKD_EXTRAS.
     cd /var/www
     git clone https://github.com/ddennedy/wikimedia-video-editing-server.git
     cd wikimedia-video-editing-server/other
+    install -o www-data -g www-data -d /var/www/php/uploads /var/www/php/transcodes
 
 Change the DocumentRoot in /etc/apache2/site-enabled/000-default.conf and default-ssl.conf and restart apache.
 
@@ -55,3 +56,8 @@ I am using Shotcut for this since it is more recent than packages, self contains
     apt-get install -y amb-plugins blepvco blop cmt fil-plugins invada-studio-plugins-ladspa ladspa-foo-plugins mcp-plugins omins rev-plugins swh-plugins tap-plugins vco-plugins wah-plugins zam-plugins
     apt-get install -y $(apt-cache --quiet --names-only search '^ttf-.+' | awk '{print $1}' | xargs)
     apt-get install -y librsvg2-common
+
+## Install Upstart Jobs
+    cp /var/www/php/other/upstart/ves-* /etc/init
+    start ves-validator
+    start ves-all-encoders
