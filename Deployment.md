@@ -38,6 +38,8 @@ Uncomment BEANSTALKD_EXTRAS.
     git clone https://github.com/ddennedy/wikimedia-video-editing-server.git
     cd wikimedia-video-editing-server/other
     install -o www-data -g www-data -d /var/www/php/uploads /var/www/php/transcodes
+    chgrp -R www-data /var/www/php/application/logs
+    chmod -R g+w /var/www/php/application/logs
 
 Change the DocumentRoot in /etc/apache2/site-enabled/000-default.conf and default-ssl.conf and restart apache.
 
