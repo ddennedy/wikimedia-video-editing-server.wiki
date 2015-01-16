@@ -62,4 +62,5 @@ I am using Shotcut for this since it is more recent than packages, self contains
 ## Install Upstart Jobs
     cp /var/www/php/other/upstart/ves-* /etc/init
     start ves-validator
-    start ves-all-encoders
+    start ves-all-transcoders
+    start ves-all-renderers
