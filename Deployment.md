@@ -43,10 +43,21 @@ Uncomment BEANSTALKD_EXTRAS.
 
 Change the DocumentRoot in /etc/apache2/site-enabled/000-default.conf and default-ssl.conf and restart apache.
 
-    mysql -u root -p < oschema.sql
+    mysql -u root -p < other/schema.sql
     openssl genrsa -out mediawiki-oauth-key.pem 4096
+
+Use the RSA private key to register the MediaWiki OAuth consumer. Save the issued consumer token and secret. Here is how to get the public key.
+
     openssl rsa -in mediawiki-oauth-key.pem -pubout
+
+Add $config['oauth_consumer_token'] and $config['oauth_consumer_secret'] to the app config:
+
     vim application/config/app.php
+
+Also, in app.php, configure:
+* $config['upload_path']
+* $config['transcode_path']
+* $config['beanstalkd_host']
 
 ## Install MLT, FFmpeg and Friends
 I am using Shotcut for this since it is more recent than packages, self contains many updated dependencies, and provides a more tested combination of components and their versions.
