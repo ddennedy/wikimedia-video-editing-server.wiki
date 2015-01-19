@@ -64,3 +64,4 @@ I am using Shotcut for this since it is more recent than packages, self contains
     start ves-validator
     start ves-all-transcoders
     start ves-all-renderers
+    start ves-publisher
