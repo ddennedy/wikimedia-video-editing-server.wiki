@@ -50,11 +50,9 @@ Use the RSA private key to register the MediaWiki OAuth consumer. Save the issue
 
     openssl rsa -in mediawiki-oauth-key.pem -pubout
 
-Add $config['oauth_consumer_token'] and $config['oauth_consumer_secret'] to the app config:
-
-    vim application/config/app.php
-
-Also, in app.php, configure:
+In application/config/app.php, configure:
+* $config['oauth_consumer_token']
+* $config['oauth_consumer_secret']
 * $config['upload_path']
 * $config['transcode_path']
 * $config['beanstalkd_host']
