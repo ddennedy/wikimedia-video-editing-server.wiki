@@ -1,6 +1,8 @@
 # Specifications for Video Editing Server
 ver. 24.09.2014
 
+See also https://de.wikipedia.org/wiki/Wikipedia:WikiTV/Schnittserver/Specification
+
 ## The Centre for Digital Cultures
 The [Centre for Digital Cultures (CDC)](http://cdc.leuphana.com/) of [Leuphana University Lüneburg](http://www.leuphana.de/) is
 clustering research projects from media, culture and social science. The
