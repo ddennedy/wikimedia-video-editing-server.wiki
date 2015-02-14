@@ -77,4 +77,6 @@ I am using Shotcut for this since it is more recent than packages, self contains
 
 ## Install the Kdenlive Wipe Files
     git://anongit.kde.org/kdenlive
-    
+
+## Other
+    sudo locale-gen de_DE de_DE.UTF-8
