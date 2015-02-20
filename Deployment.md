@@ -76,7 +76,11 @@ I am using Shotcut for this since it is more recent than packages, self contains
     start ves-publisher
 
 ## Install the Kdenlive Wipe Files
-    git://anongit.kde.org/kdenlive
+    git clone git://anongit.kde.org/kdenlive
 
 ## Other
     sudo locale-gen de_DE de_DE.UTF-8
+
+The Shotcut melt built is built against Qt 5, which is causing problems with animated kdenlive titles. Therefore, I downloaded a nightly build from http://builds.us.meltytech.s3.amazonaws.com/kdenlive/kdenlive-ubuntu12.04-x86_64-20150219.tar.bz2
+and extracted it to /opt. Then, I modified the Upstart jobs in /etc/init/ves-renderer.conf and changed INSTALL_DIR to /opt/kdenlive. I commented out QT_PLUGIN_PATH and QML2_IMPORT_PATH. Then, I had to apt-get install libqt4-xml libqt4-svg libqt4-opengl. sudo restart ves-all-renderers
+
