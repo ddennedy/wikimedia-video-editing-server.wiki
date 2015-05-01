@@ -37,6 +37,7 @@ Uncomment BEANSTALKD_EXTRAS.
     cd /var/www
     git clone https://github.com/ddennedy/wikimedia-video-editing-server.git php
     cd php
+    curl -sS https://getcomposer.org/installer | php
     php composer.phar install
     install -o www-data -g www-data -d /var/www/php/uploads /var/www/php/transcodes
     chgrp www-data /var/www/php/application/logs
