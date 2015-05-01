@@ -35,8 +35,9 @@ Uncomment BEANSTALKD_EXTRAS.
 
 ## Setup Web App
     cd /var/www
-    git clone https://github.com/ddennedy/wikimedia-video-editing-server.git
-    cd wikimedia-video-editing-server/other
+    git clone https://github.com/ddennedy/wikimedia-video-editing-server.git php
+    cd php
+    php composer.phar install
     install -o www-data -g www-data -d /var/www/php/uploads /var/www/php/transcodes
     chgrp www-data /var/www/php/application/logs
     chmod g+w /var/www/php/application/logs
@@ -74,6 +75,7 @@ I am using Shotcut for this since it is more recent than packages, self contains
     start ves-all-transcoders
     start ves-all-renderers
     start ves-publisher
+    start ves-archiver
 
 ## Install the Kdenlive Wipe Files
     git clone git://anongit.kde.org/kdenlive
