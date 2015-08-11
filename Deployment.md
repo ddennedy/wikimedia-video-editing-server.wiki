@@ -60,11 +60,11 @@ In application/config/app.php, configure:
 * $config['beanstalkd_host']
 
 ## Install MLT, FFmpeg and Friends
-I am using Shotcut for this since it is more recent than packages, self contains many updated dependencies, and provides a more tested combination of components and their versions.
+I am using a Kdenlive nightly build (kdenlive-ubuntu12.04-x86_64-20150219.tar.bz2) for this since it is more recent than packages, self contains many updated dependencies. Originally, I wanted to use Shotcut, since it is a little more controlled and tested; however, it uses Qt 5, and the kdenlivetitles rendering incorrectly on Qt 5.
 
     cd opt
-    wget https://github.com/mltframework/shotcut/releases/download/v15.01/shotcut-debian7-x86_64-150105.tar.bz2
-    tar -xjf shotcut-debian7-x86_64-150105.tar.bz2
+    wget http://builds.meltytech.com/kdenlive/kdenlive-ubuntu12.04-x86_64-20150219.tar.bz2
+    tar -xjf kdenlive-ubuntu12.04-x86_64-20150219.tar.bz2
     apt-get install -y libsamplerate0 bzip2 libcairo2 libpixman-1-0 libxcb-render0 libxrender1 libsox2 libgdk-pixbuf2.0-0 libtheora0 libgtk2.0-0 libexif12 libjack-jackd2-0 libsdl1.2debian libfftw3-3 libxslt1.1 libgstreamer-plugins-base0.10-0
     apt-get install -y amb-plugins blepvco blop cmt fil-plugins invada-studio-plugins-ladspa ladspa-foo-plugins mcp-plugins omins rev-plugins swh-plugins tap-plugins vco-plugins wah-plugins zam-plugins
     apt-get install -y $(apt-cache --quiet --names-only search '^ttf-.+' | awk '{print $1}' | xargs)
@@ -86,4 +86,3 @@ I am using Shotcut for this since it is more recent than packages, self contains
 
 The Shotcut melt built is built against Qt 5, which is causing problems with animated kdenlive titles. Therefore, I downloaded a nightly build from http://builds.us.meltytech.s3.amazonaws.com/kdenlive/kdenlive-ubuntu12.04-x86_64-20150219.tar.bz2
 and extracted it to /opt. Then, I modified the Upstart jobs in /etc/init/ves-renderer.conf and changed INSTALL_DIR to /opt/kdenlive. I commented out QT_PLUGIN_PATH and QML2_IMPORT_PATH. Then, I had to apt-get install libqt4-xml libqt4-svg libqt4-opengl. sudo restart ves-all-renderers
-
