@@ -60,7 +60,7 @@ In application/config/app.php, configure:
 * $config['beanstalkd_host']
 
 ## Install MLT, FFmpeg and Friends
-I am using a Kdenlive nightly build (kdenlive-ubuntu12.04-x86_64-20150219.tar.bz2) for this since it is more recent than packages, self contains many updated dependencies. Originally, I wanted to use Shotcut, since it is a little more controlled and tested; however, it uses Qt 5, and the kdenlivetitles rendering incorrectly on Qt 5.
+I am using a Kdenlive nightly build for this since it is more recent than packages and self contains many updated dependencies. Originally, I wanted to use Shotcut, since it is a little more controlled and tested; however, it uses Qt 5, and the kdenlivetitles rendering incorrectly on Qt 5.
 
     cd opt
     wget http://builds.meltytech.com/kdenlive/kdenlive-ubuntu12.04-x86_64-20150219.tar.bz2
